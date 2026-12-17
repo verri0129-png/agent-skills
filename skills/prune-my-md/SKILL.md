@@ -12,7 +12,7 @@ Keep always-loaded Markdown files lean without losing a single red line. Reply i
 ## 1. Resolve Scope & Back Up
 - Identify all always-loaded files in scope; resolve `@import`s and symlinks first, and edit the **source**, never a generated copy.
 - Measure lines and **bytes** (e.g., `wc -c` / `wc -l`). Respect existing user/repo limits; focus on total always-loaded size and never drop valid rules just to hit a number.
-- **Always back up before writing**: copy every target to `~/.prune-my-md-backups/<timestamp>/`, preserving each file's full directory path to avoid overwriting files with the same name. Never overwrite an existing backup. If the backup location isn't writable, stop and ask; never edit without a backup.
+- **Always back up before writing**: copy every target to `~/.prune-my-md-backups/<timestamp>/<absolute path of the file>` (full directories, not just the filename, so same-named files never collide). Never overwrite an existing backup. If the backup location isn't writable, stop and ask; never edit without a backup.
 
 ## 2. Extract Red Lines & Classify
 - **Red lines**: rules whose loss could cause irreversible harm, security/cost issues, or violation of an explicit user prohibition. Wording may change and duplicates may merge, but scope, numbers, exceptions, and strength (`must`/`never`, not `should`/`avoid`) must survive in at least one file loaded wherever the original applied.
@@ -23,7 +23,7 @@ Keep always-loaded Markdown files lean without losing a single red line. Reply i
   - **Move**: move details only to non-auto-loaded files (never auto-imported) with a 1-line pointer; red lines stay always-loaded.
   - **Remove**: stale, superseded, duplicate, or default behavior.
   - **Ask**: uncertain items, unresolvable contradictions (no date/log), or any proposal to remove/weaken a red line.
-- **Local red-line priority**: preserve section order, workflow steps, sync blocks, and chronological/CLI-managed lists (`newest first`); only move buried/appended red lines to the top within their section or flat list (skip only if red lines already come first there).
+- **Local red-line priority**: keep section order, and never reorder or pull items out of workflow steps, sync blocks, or chronological/CLI-managed lists (`newest first`), even red lines. In every other section or flat list, red lines come first: move up any that sit below ordinary rules, even in short files, but never into another section.
 
 ## 3. Verify & Apply
 - Present proposed diff, red-line check, and **Ask** items for confirmation before writing (unless direct edits were requested with no **Ask** items).
