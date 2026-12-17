@@ -43,16 +43,16 @@ Or copy `skills/prune-my-md/` into your tool's skills folder and invoke it manua
 ### Example (Before / After)
 
 ```markdown
-<!-- Before (10 lines: duplicate rules, buried red line, stale one-off) -->
+<!-- Before (5 rules: duplicate rules, buried red line, stale one-off) -->
 - Use spaces, not tabs.
 - Always run tests before commit.
 - Note: Use 2 spaces for indentation in TS files.
 - Temporary: skip lint check on Friday deploy.
 - NEVER force-push to main or delete production data.
 
-<!-- After (4 lines: red line hoisted, duplicates merged, stale removed) -->
+<!-- After (3 rules: red line hoisted, duplicates merged, stale removed) -->
 - NEVER force-push to main or delete production data.
-- Use 2 spaces (not tabs) for indentation in TS files.
+- Use spaces, not tabs; use 2 spaces in TS files.
 - Always run tests before commit.
 ```
 

@@ -52,7 +52,7 @@ npx skills add verri0129-png/agent-skills --skill prune-my-md
 
 <!-- After（整理後：紅線置頂、重複合併、過期暫時規則移除） -->
 - 嚴禁對 main 強制推送（force-push）或刪除正式環境資料。
-- TS 檔縮排一律用 2 個空白，不要用 Tab。
+- 縮排用空白，不要用 Tab；TS 檔用 2 個空白。
 - 提交前一定要跑測試。
 ```
 
