@@ -1,31 +1,41 @@
 ---
 name: prune-my-md
 license: MIT
-description: "Shrink and de-duplicate always-loaded AI instruction and memory files (AGENTS.md, CLAUDE.md, GEMINI.md, MEMORY.md, etc.) while protecting every red line. Use only when the user explicitly invokes /prune-my-md, $prune-my-md, or asks to run prune-my-md."
+description: "Audit and prune always-loaded AI files (AGENTS.md, CLAUDE.md, GEMINI.md, MEMORY.md, etc.) without losing or weakening your rules. Use only when the user explicitly invokes /prune-my-md, $prune-my-md, or asks to run prune-my-md."
 disable-model-invocation: true
 ---
 
 # prune-my-md
 
-Keep always-loaded Markdown files lean without losing a single red line. Reply in the user's language.
+Never invent rules. Reply in the user's language.
 
-## 1. Resolve Scope & Back Up
-- Identify all always-loaded files in scope; resolve `@import`s and symlinks first, and edit the **source**, never a generated copy.
-- Measure lines and **bytes** (e.g., `wc -c` / `wc -l`). Respect existing user/repo limits; focus on total always-loaded size and never drop valid rules just to hit a number.
-- **Always back up before writing**: copy every target to `~/.prune-my-md-backups/<timestamp>/<absolute path of the file>` (full directories, not just the filename, so same-named files never collide). Never overwrite an existing backup. If the backup location isn't writable, stop and ask; never edit without a backup.
+## 1. Back Up
+- Find all always-loaded files in scope. Resolve `@import`s and symlinks; edit only the source.
+- Copy each file to `~/.prune-my-md-backups/<timestamp>/before/<absolute path>`. Never overwrite a backup. If this fails, stop and ask.
 
-## 2. Extract Red Lines & Classify
-- **Red lines**: rules whose loss could cause irreversible harm, security/cost issues, or violation of an explicit user prohibition. Wording may change and duplicates may merge, but scope, numbers, exceptions, and strength (`must`/`never`, not `should`/`avoid`) must survive in at least one file loaded wherever the original applied.
-- Target **re-stacking** (appending patches instead of editing the old rule), duplicates, contradictions, expired one-offs, default model behavior (*"Would the AI do this without the line?"*), and rules enforced by an active hook verified across **all** tools reading that file.
-- Classify every entry (1-line reason for changed/uncertain items):
-  - **Keep**: unique preferences, gotchas, red lines, essential rationale.
-  - **Merge**: collapse re-stacked/duplicate rules into one canonical entry.
-  - **Move**: move details only to non-auto-loaded files (never auto-imported) with a 1-line pointer; red lines stay always-loaded.
-  - **Remove**: stale, superseded, duplicate, or default behavior.
-  - **Ask**: uncertain items, unresolvable contradictions (no date/log), or any proposal to remove/weaken a red line.
-- **Local red-line priority**: keep section order, and never reorder or pull items out of workflow steps, sync blocks, or chronological/CLI-managed lists (`newest first`), even red lines. In every other section or flat list, red lines come first: move up any that sit below ordinary rules, even in short files, but never into another section.
+## 2. Find
+- **Patch pile-up**: one rule that keeps collecting exceptions, dates, or notes, or several rules patching one topic.
+- **Duplicates**: the same rule repeated in one file or across files.
+- **Expired**: its stated end date has passed, or a later rule explicitly replaced it. Looking old, or naming something missing on this computer, is not proof.
+- **Generic advice**: lines like "write clean code" with no number, path, tool, preference, or prohibition of the user's.
+- **Already enforced**: a setting or script blocks it. Open any the rule names; don't guess.
+- **Contradictions**: two rules that can't both be followed in the same situation. Check each rule against all the others.
+- **Regrowth**: compare with the latest `after/` backup or Git history. Report growth in bytes and removed rules that came back. If neither exists, say so.
 
-## 3. Verify & Apply
-- Present proposed diff, red-line check, and **Ask** items for confirmation before writing (unless direct edits were requested with no **Ask** items).
-- **Reverse-diff gate**: review every deleted line in the diff—each must be kept elsewhere, merged, or have a stated removal reason. Any missing/weakened red line blocks completion.
-- Follow the repo's own sync/memory workflow if one exists, then report before/after bytes & lines, summary of changes (including moved red lines), backup path, and **Ask** items.
+## 3. Propose
+- **Rewrite** pile-ups and same-file duplicates as one shorter rule stating what is true now. Cut repeated wording, extra examples, and history that no rule requires. Splitting lines is not a rewrite.
+- **Remove** expired rules, generic advice, and only the already enforced part of a rule.
+- **Move** detail needed for only one kind of task to an existing folder no tool auto-loads (e.g. `docs/`, not `.claude/rules/` or `.cursor/rules/`). Leave one line: "Before <task>, read <path>." If none exists, ask.
+- **Contradictions**: if one is a special case, merge them as rule plus exception. If dates, Git history, or the user's words show which is newer, propose the newer. Otherwise ask. Current code is not evidence.
+- **Ask** about cross-file duplicates, and rules whose meaning or validity is unclear. Group the questions; for each, quote the rules, say what the AI would do differently, and recommend one choice. Leave those rules unchanged until answered.
+
+Keep the order, every number, every valid exception, and each rule's strength (`must` stays `must`).
+
+If a clear rule keeps being broken, keep it and suggest a setting or script; don't build it.
+
+Show a ```diff block now, with reasons and bytes saved.
+
+## 4. Confirm and Apply
+- Write only after the user approves.
+- Every deleted line must be kept elsewhere, merged, or have a stated reason.
+- Save the result under the same backup's `after/`. Report bytes before/after and the backup path. Follow the repo's sync workflow if it has one.
