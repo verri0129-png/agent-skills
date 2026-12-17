@@ -35,10 +35,11 @@ npx skills add verri0129-png/agent-skills --skill prune-my-md
 Or copy `skills/prune-my-md/` into your tool's skills folder and invoke it manually:
 - **Claude Code:** copy to `~/.claude/skills/prune-my-md/` (or `.claude/skills/prune-my-md/`) and run `/prune-my-md`.
 - **Codex:** copy to `~/.agents/skills/prune-my-md/` (or `.agents/skills/prune-my-md/`) and run `$prune-my-md`.
-- **Other tools:** copy into that tool's skills folder and ask to run `prune-my-md` directly in chat.
+- **OpenCode:** copy to `.agents/skills/prune-my-md/` (or `~/.agents/skills/prune-my-md/`) and run `@prune-my-md`.
+- **Qwen Code:** copy to `.qwen/skills/prune-my-md/` (or `~/.qwen/skills/prune-my-md/`) and run `/prune-my-md`.
+- **Antigravity / Gemini CLI:** copy to `.agents/skills/prune-my-md/` and ask to run `prune-my-md` in chat.
 
-- **Tested:** Claude Code, Antigravity / Gemini CLI (`disable-model-invocation: true` requires manual `/prune-my-md` in Claude Code).
-- **Compatible in principle:** Any AI tool supporting `SKILL.md` or Markdown instruction files.
+- **Tested:** Claude Code, Antigravity / Gemini CLI, Codex, OpenCode, Qwen Code.
 
 ### Example (Before / After)
 

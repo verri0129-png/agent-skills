@@ -23,7 +23,7 @@ Keep always-loaded Markdown files lean without losing a single red line. Reply i
   - **Move**: move details only to non-auto-loaded files (never auto-imported) with a 1-line pointer; red lines stay always-loaded.
   - **Remove**: stale, superseded, duplicate, or default behavior.
   - **Ask**: uncertain items, unresolvable contradictions (no date/log), or any proposal to remove/weaken a red line.
-- **Local red-line priority**: preserve section order, workflow steps, sync blocks, and chronological/CLI-managed lists (`newest first`); only move buried/appended red lines to the top within their section or flat list (skip if order is already reasonable).
+- **Local red-line priority**: preserve section order, workflow steps, sync blocks, and chronological/CLI-managed lists (`newest first`); only move buried/appended red lines to the top within their section or flat list (skip only if red lines already come first there).
 
 ## 3. Verify & Apply
 - Present proposed diff, red-line check, and **Ask** items for confirmation before writing (unless direct edits were requested with no **Ask** items).

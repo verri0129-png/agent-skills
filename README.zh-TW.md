@@ -35,10 +35,11 @@ npx skills add verri0129-png/agent-skills --skill prune-my-md
 或手動將 `skills/prune-my-md/` 複製到對應工具的技能目錄後手動呼叫：
 - **Claude Code：** 放入 `~/.claude/skills/prune-my-md/`（或 `.claude/skills/prune-my-md/`），在對話中輸入 `/prune-my-md`。
 - **Codex：** 放入 `~/.agents/skills/prune-my-md/`（或 `.agents/skills/prune-my-md/`），在對話中輸入 `$prune-my-md`。
-- **其他工具：** 放入該工具自己的技能目錄，在對話中直接點名要執行 `prune-my-md`。
+- **OpenCode：** 放入 `.agents/skills/prune-my-md/`（或 `~/.agents/skills/prune-my-md/`），在對話中輸入 `@prune-my-md`。
+- **Qwen Code：** 放入 `.qwen/skills/prune-my-md/`（或 `~/.qwen/skills/prune-my-md/`），在對話中輸入 `/prune-my-md`。
+- **Antigravity / Gemini CLI：** 放入 `.agents/skills/prune-my-md/`，在對話中說要執行 `prune-my-md`。
 
-- **已實測**：Claude Code、Antigravity / Gemini CLI（設為 `disable-model-invocation: true`，在 Claude Code 需手動呼叫 `/prune-my-md`）。
-- **原則上相容**：任何支援 `SKILL.md` 或 Markdown 規則檔的 AI 工具。
+- **已實測**：Claude Code、Antigravity / Gemini CLI、Codex、OpenCode、Qwen Code。
 
 ### 整理範例（Before / After）
 
